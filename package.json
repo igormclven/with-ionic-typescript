@@ -1,22 +1,59 @@
 {
+  "name": "ionic-ui-lab",
+  "version": "2.0.0",
   "private": true,
+  "description": "Ionic UI Lab: ejemplo interactivo de Next.js 16, React 19, Ionic 9 y TypeScript estricto.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "export": "next export -o build"
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "oxlint",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "audit": "npm audit --audit-level=moderate",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
-    "@ionic/core": "^5.4.1",
-    "ionicons": "^5.2.3",
-    "next": "latest",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2"
+    "@ionic/core": "9.1.2",
+    "@ionic/react": "9.1.2",
+    "clsx": "2.1.1",
+    "ionicons": "8.1.1",
+    "next": "16.5.3",
+    "next-themes": "0.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
-    "@types/node": "^14.14.6",
-    "@types/react": "^16.9.55",
-    "copy-webpack-plugin": "6.2.1",
-    "typescript": "^4.0.5"
-  }
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.3.0",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "playwright": "1.66.1",
+    "postcss": "8.5.35",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "domutils": "4.1.2"
+  },
+  "engines": {
+    "node": "26.15.1"
+  },
+  "packageManager": "npm@12.2.3"
 }

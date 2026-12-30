@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-label="Ionic UI Lab — Next.js + Ionic">
+  <rect width="64" height="64" x="4" y="4" rx="17" fill="#2447D8"/>
+  <path d="M21 44c3.5-13 13-21.5 27-22.5" fill="none" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M33 49c4.5-8 11-12.5 19-13.5" fill="none" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="49" cy="22" r="6.5" fill="#FF9162"/>
+  <text x="84" y="34" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-1" fill="#F1F5FC">Ionic UI Lab</text>
+  <text x="84" y="51" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" letter-spacing="1.8" fill="#A8B6CD">NEXT.JS + IONIC</text>
+</svg>
