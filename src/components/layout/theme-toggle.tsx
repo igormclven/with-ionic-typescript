@@ -20,8 +20,12 @@ export function ThemeToggle(): ReactElement {
       aria-label="Cambiar entre tema claro y oscuro"
       title="Cambiar tema"
     >
-      <Glyph name="sunny" size={18} className="dark:hidden" />
-      <Glyph name="moon" size={18} className="hidden dark:block" />
+      <span className="theme-toggle-icon theme-toggle-icon--sun">
+        <Glyph name="sunny" size={18} />
+      </span>
+      <span className="theme-toggle-icon theme-toggle-icon--moon">
+        <Glyph name="moon" size={18} />
+      </span>
     </button>
   );
 }

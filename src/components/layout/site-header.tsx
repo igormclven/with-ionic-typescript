@@ -62,7 +62,7 @@ export function SiteHeader(): ReactElement {
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-3">
         <BrandMark href />
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Navegación principal" className="desktop-nav">
           {NAV_LINKS.map((item) => {
             const active = isActive(item.href, pathname);
             return (
@@ -86,7 +86,7 @@ export function SiteHeader(): ReactElement {
             aria-label="Abrir menú de navegación"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="icon-button lg:hidden"
+            className="icon-button menu-trigger"
           >
             <Glyph name="menu" size={20} />
           </button>
@@ -97,7 +97,7 @@ export function SiteHeader(): ReactElement {
         id="mobile-navigation"
         ref={dialogRef}
         aria-label="Menú de navegación móvil"
-        className="mobile-drawer lg:hidden"
+        className="mobile-drawer"
       >
         <div className="flex h-full flex-col overflow-y-auto p-5">
           <div className="flex items-center justify-between gap-4">

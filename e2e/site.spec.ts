@@ -224,11 +224,16 @@ test("cabecera: navegación activa y skip link", async ({ page }) => {
   await expect(skip).toHaveAttribute("href", "#contenido");
   await skip.focus();
   await expect(skip).toBeFocused();
+  // En escritorio la navegación es visible y el botón hamburguesa no aparece.
+  await expect(page.getByRole("navigation", { name: "Navegación principal" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Abrir menú de navegación" })).toBeHidden();
 });
 
 test("menú móvil con dialog: abrir, Escape, navegar y cerrar", async ({ page }) => {
   await open(page, "/", { viewport: { width: 390, height: 844 } });
   const openButton = page.getByRole("button", { name: "Abrir menú de navegación" });
+  await expect(openButton).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Navegación principal" })).toBeHidden();
   await openButton.click();
   const dialog = page.locator("#mobile-navigation");
   await expect(dialog).toHaveAttribute("open", "");
@@ -246,16 +251,26 @@ test("menú móvil con dialog: abrir, Escape, navegar y cerrar", async ({ page }
 test("tema claro/oscuro con persistencia en localStorage", async ({ page }) => {
   await open(page, "/");
   const html = page.locator("html");
+  const sun = page.locator(".theme-toggle-icon--sun");
+  const moon = page.locator(".theme-toggle-icon--moon");
   await expect(html).toHaveAttribute("data-theme", "light");
+  await expect(sun).toBeVisible();
+  await expect(moon).toBeHidden();
   await page.locator(".theme-toggle").click();
   await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(sun).toBeHidden();
+  await expect(moon).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("ionic-lab-theme")))
     .toBe("dark");
   await page.reload({ waitUntil: "networkidle" });
   await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(sun).toBeHidden();
+  await expect(moon).toBeVisible();
   await page.locator(".theme-toggle").click();
   await expect(html).toHaveAttribute("data-theme", "light");
+  await expect(sun).toBeVisible();
+  await expect(moon).toBeHidden();
 });
 
 test("home: demo viva con segmento y toast", async ({ page }) => {
